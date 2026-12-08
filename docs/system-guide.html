@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Access Control System — Guide</title>
+<style>
+  @page { size: A4; margin: 17mm 16mm 16mm 16mm; }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body {
+    font-family: "Segoe UI", "Calibri", system-ui, sans-serif;
+    font-size: 10.7pt;
+    line-height: 1.62;
+    color: #1E2A35;
+    margin: 0;
+  }
+
+  /* ---------- Cover ---------- */
+  .cover {
+    padding-top: 52mm;
+    text-align: center;
+    break-after: page;
+  }
+  .cover .eyebrow {
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    font-size: 9pt;
+    color: #0F7B6C;
+    font-weight: 700;
+    margin-bottom: 14mm;
+  }
+  .cover h1 {
+    font-size: 30pt;
+    line-height: 1.18;
+    color: #14324F;
+    margin: 0 0 6mm 0;
+    font-weight: 700;
+    border: none;
+    padding: 0;
+    break-before: avoid;   /* must override the global page break on h1 */
+  }
+  .cover .sub {
+    font-size: 13pt;
+    color: #4A5C6D;
+    margin-bottom: 16mm;
+    font-weight: 400;
+  }
+  .cover .rule {
+    width: 46mm; height: 3px; background: #0F7B6C;
+    margin: 0 auto 16mm auto;
+  }
+  .cover .meta {
+    font-size: 10pt; color: #5A6B7B; line-height: 2;
+  }
+  .cover .meta strong { color: #14324F; }
+  .cover .audience {
+    margin-top: 20mm;
+    font-size: 10.5pt;
+    color: #14324F;
+    background: #EEF4F3;
+    border-left: 3px solid #0F7B6C;
+    padding: 6mm 8mm;
+    text-align: left;
+    max-width: 130mm;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ---------- Headings ---------- */
+  h1 {
+    font-size: 17pt;
+    color: #14324F;
+    border-bottom: 2px solid #0F7B6C;
+    padding-bottom: 2.5mm;
+    margin: 0 0 6mm 0;
+    break-before: page;
+    break-after: avoid;
+  }
+  h1 .num {
+    color: #0F7B6C;
+    font-weight: 700;
+    margin-right: 3mm;
+  }
+  h1.nobreak { break-before: auto; }
+
+  h2 {
+    font-size: 12.6pt;
+    color: #14324F;
+    margin: 8mm 0 3mm 0;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 11pt;
+    color: #0F7B6C;
+    margin: 6mm 0 2mm 0;
+    break-after: avoid;
+  }
+  p { margin: 0 0 3.2mm 0; }
+  ul, ol { margin: 0 0 3.6mm 0; padding-left: 6mm; }
+  li { margin-bottom: 1.6mm; }
+  strong { color: #14324F; }
+
+  .lead {
+    font-size: 11.6pt;
+    color: #3C4C5C;
+    border-left: 3px solid #CFE0DC;
+    padding-left: 5mm;
+    margin-bottom: 6mm;
+  }
+
+  /* ---------- Callouts ---------- */
+  .note, .warn, .tip {
+    padding: 4mm 5mm;
+    margin: 4mm 0 5mm 0;
+    font-size: 10.2pt;
+    break-inside: avoid;
+    border-radius: 2px;
+  }
+  .note { background: #EEF4F3; border-left: 3px solid #0F7B6C; }
+  .warn { background: #FBF0EE; border-left: 3px solid #B3261E; }
+  .tip  { background: #FDF6E7; border-left: 3px solid #B8860B; }
+  .note p:last-child, .warn p:last-child, .tip p:last-child { margin-bottom: 0; }
+  .note .label, .warn .label, .tip .label {
+    display: block;
+    font-weight: 700;
+    font-size: 8.6pt;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 1.5mm;
+  }
+  .note .label { color: #0F7B6C; }
+  .warn .label { color: #B3261E; }
+  .tip  .label { color: #8A6508; }
+
+  /* ---------- Tables ---------- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4mm 0 6mm 0;
+    font-size: 10pt;
+    /* Long tables must be allowed to flow across pages. Forcing the whole
+       table to stay together collapses the column widths when it cannot fit. */
+    break-inside: auto;
+    table-layout: fixed;
+  }
+  thead { display: table-header-group; }   /* repeat the header on later pages */
+  tr { break-inside: avoid; }
+  th {
+    background: #14324F;
+    color: #fff;
+    text-align: left;
+    padding: 2.6mm 3.2mm;
+    font-weight: 600;
+    font-size: 9.6pt;
+  }
+  td {
+    padding: 2.6mm 3.2mm;
+    border-bottom: 1px solid #DDE5EA;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #F7FAFB; }
+  /* No nowrap: with fixed table layout, long key cells must be free to wrap
+     rather than overflow their column. */
+  td.k { font-weight: 600; color: #14324F; }
+
+  /* ---------- Step lists ---------- */
+  .steps { counter-reset: step; padding-left: 0; list-style: none; }
+  .steps > li {
+    position: relative;
+    padding-left: 11mm;
+    margin-bottom: 4.5mm;
+    break-inside: avoid;
+  }
+  .steps > li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 0;
+    width: 7mm; height: 7mm;
+    background: #0F7B6C;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 9.4pt;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .steps > li .t {
+    display: block;
+    font-weight: 700;
+    color: #14324F;
+    margin-bottom: .8mm;
+  }
+
+  /* ---------- Cards / grid ---------- */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin: 4mm 0 5mm 0; }
+  .card {
+    border: 1px solid #DDE5EA;
+    border-top: 3px solid #0F7B6C;
+    padding: 4mm 4.5mm;
+    break-inside: avoid;
+    background: #FCFDFD;
+  }
+  .card h4 {
+    margin: 0 0 1.5mm 0;
+    font-size: 10.6pt;
+    color: #14324F;
+  }
+  .card p { margin: 0; font-size: 9.9pt; color: #46586A; }
+  .card .role { font-size: 8.6pt; text-transform: uppercase; letter-spacing: .1em; color: #0F7B6C; font-weight: 700; }
+
+  /* ---------- Message sample ---------- */
+  .sms {
+    border: 1px solid #C8D6DE;
+    border-radius: 6px;
+    background: #F4F8FA;
+    padding: 4mm 5mm;
+    margin: 3mm 0 5mm 0;
+    font-size: 10pt;
+    line-height: 1.75;
+    white-space: pre-line;
+    break-inside: avoid;
+  }
+  .sms .hdr {
+    font-size: 8.4pt;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: #6B7B8A;
+    display: block;
+    margin-bottom: 2mm;
+    white-space: normal;
+  }
+
+  .screen {
+    background: #14324F;
+    color: #DCE8F0;
+    padding: 4mm 5mm;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.8pt;
+    line-height: 1.62;
+    white-space: pre;
+    margin: 3mm 0 5mm 0;
+    break-inside: avoid;
+    border-radius: 3px;
+  }
+
+  figure { margin: 5mm 0 6mm 0; break-inside: avoid; text-align: center; }
+  figure svg { max-width: 100%; height: auto; }
+  figcaption {
+    font-size: 9.2pt;
+    color: #6B7B8A;
+    margin-top: 2.5mm;
+    font-style: italic;
+  }
+
+  .toc { margin-top: 4mm; }
+  .toc a { text-decoration: none; color: #1E2A35; }
+  .toc li { margin-bottom: 2.2mm; }
+  .toc .n { color: #0F7B6C; font-weight: 700; display: inline-block; width: 8mm; }
+
+  .avoid { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="eyebrow">System Guide &nbsp;·&nbsp; Non-Technical Edition</div>
+  <h1>Smart Access Control System<br>for Telecom Base Stations</h1>
+  <div class="sub">A plain-language guide to how the system works<br>and how to use it day to day</div>
+  <div class="rule"></div>
+  <div class="meta">
+    <div>Prepared for: <strong>Site Operations &amp; Management</strong></div>
+    <div>Site covered: <strong>Harare BTS-01</strong></div>
+    <div>Document version: <strong>1.0</strong></div>
+  </div>
+  <div class="audience">
+    <strong>Who this guide is for.</strong> Anyone who needs to understand or use this
+    system — site managers, control-room staff, security personnel and visiting
+    technicians. No technical background is needed. Every term is explained in
+    ordinary language, and a glossary at the back defines anything unfamiliar.
+  </div>
+</div>
+
+<!-- ============ CONTENTS ============ -->
+<h1 class="nobreak">Contents</h1>
+<ol class="toc" style="list-style:none; padding-left:0;">
+  <li><span class="n">1</span> What This System Is</li>
+  <li><span class="n">2</span> The Problem It Solves</li>
+  <li><span class="n">3</span> Who Uses the System</li>
+  <li><span class="n">4</span> The Parts of the System</li>
+  <li><span class="n">5</span> How the Parts Work Together</li>
+  <li><span class="n">6</span> What Happens When a Card Is Tapped</li>
+  <li><span class="n">7</span> The Alerts You Receive</li>
+  <li><span class="n">8</span> The Activity Log</li>
+  <li><span class="n">9</span> Summary of Features and Their Purpose</li>
+  <li><span class="n">10</span> How to Run the System — Step by Step</li>
+  <li><span class="n">11</span> Troubleshooting</li>
+  <li><span class="n">12</span> What This System Does Not Do</li>
+  <li><span class="n">13</span> Glossary of Terms</li>
+  <li><span class="n">14</span> Quick Reference Card</li>
+</ol>
+
+<div class="note">
+  <span class="label">Before you start</span>
+  <p>This system has <strong>no computer screen, no menus and no passwords</strong>. It is a
+  physical door-security unit. Because of that, "logging in" simply means tapping your
+  card at the door, and the "dashboard" is a small set of lights you can see at a glance.
+  Section 10 explains all of this step by step.</p>
+</div>
+
+<!-- ============ 1 ============ -->
+<h1><span class="num">1</span>What This System Is</h1>
+
+<p class="lead">This is an electronic gatekeeper for the door of a telecom base station.
+It checks who is at the door, opens the door only for approved staff, and immediately
+telephones and text-messages the operator to report what happened.</p>
+
+<p>A telecom base station — the fenced compound with a mast that carries mobile phone
+signals — contains expensive and sensitive equipment. These sites usually sit in remote
+places with nobody stationed there. Traditionally they are secured with an ordinary lock
+and key.</p>
+
+<p>This system replaces that lock and key with three things working together:</p>
+
+<ul>
+  <li><strong>A card instead of a key.</strong> Staff carry a small plastic card, like a hotel
+  room card. They hold it against a reader beside the door.</li>
+  <li><strong>An automatic lock.</strong> If the card is approved, the door unlocks by itself for
+  a few seconds, then locks again on its own.</li>
+  <li><strong>An automatic phone call and text message.</strong> Every single time a card is
+  presented — approved or not — the system rings the operator's mobile phone and then
+  sends a text message describing exactly what happened.</li>
+</ul>
+
+<p>In short: the site tells you who came, when they came, and whether they were let in —
+without anybody having to be there to watch.</p>
+
+<h2>The one-sentence summary</h2>
+<div class="note">
+  <p><strong>An approved card opens the door for five seconds. Any card at all — approved or
+  not — triggers a phone call and a text message to the operator. An unapproved card also
+  sets off a siren and leaves the door firmly locked.</strong></p>
+</div>
+
+<!-- ============ 2 ============ -->
+<h1><span class="num">2</span>The Problem It Solves</h1>
+
+<p>Ordinary locks and keys create four practical problems at remote sites. This system
+addresses each one directly.</p>
+
+<table>
+  <thead><tr><th style="width:42%">The problem with keys</th><th>How this system answers it</th></tr></thead>
+  <tr>
+    <td class="k">Keys get copied</td>
+    <td>Cards are far harder to duplicate than a metal key, and a lost card can be removed
+    from the approved list so it stops working immediately.</td>
+  </tr>
+  <tr>
+    <td class="k">Nobody knows who went in</td>
+    <td>Every visit generates a phone call and a text message naming the card that was used
+    and the time it happened.</td>
+  </tr>
+  <tr>
+    <td class="k">Break-ins are discovered late</td>
+    <td>An unapproved card triggers an alarm and an immediate phone call — you find out
+    within seconds, not on the next site visit.</td>
+  </tr>
+  <tr>
+    <td class="k">There is no record</td>
+    <td>The unit keeps a running written record of every event, which can be read on a
+    laptop when someone visits the site.</td>
+  </tr>
+</table>
+
+<h2>Why a phone call and not just an email or an app</h2>
+
+<p>Base stations are often in areas with little or no internet coverage. But they almost
+always have mobile phone signal — that is, after all, what the site exists to provide.
+So the system deliberately uses the ordinary mobile phone network: a voice call and a
+text message. These work anywhere a basic mobile phone works, and they reach the operator
+even if nobody is looking at a screen.</p>
+
+<div class="tip">
+  <span class="label">Why a call as well as a text?</span>
+  <p>A text message can sit unnoticed in a pocket. A ringing phone gets attention straight
+  away. The system rings first to raise the alarm, then sends the text so there is a written
+  record of the detail.</p>
+</div>
+
+<!-- ============ 3 ============ -->
+<h1><span class="num">3</span>Who Uses the System</h1>
+
+<p>Three groups of people interact with the system, each in a different way.</p>
+
+<div class="grid">
+  <div class="card">
+    <div class="role">Daily user</div>
+    <h4>The Field Technician</h4>
+    <p>Visits the site to service equipment. Carries an approved card and simply taps it
+    to get in. Needs to know nothing else about the system.</p>
+  </div>
+  <div class="card">
+    <div class="role">Monitors</div>
+    <h4>The Operator / Control Room</h4>
+    <p>Holds the mobile phone that the system calls and texts. Receives every alert,
+    decides whether a visit was expected, and raises the alarm if it was not.</p>
+  </div>
+  <div class="card">
+    <div class="role">Administers</div>
+    <h4>The Site Manager</h4>
+    <p>Decides whose cards are approved, arranges for cards to be added or removed, and
+    reviews the activity record during site visits.</p>
+  </div>
+  <div class="card">
+    <div class="role">Deterred</div>
+    <h4>The Intruder</h4>
+    <p>Not a user, but the reason the system exists. Meets a locked door, a flashing red
+    light and a loud siren — while the operator's phone is already ringing.</p>
+  </div>
+</div>
+
+<h2>What each person needs</h2>
+
+<table>
+  <thead><tr><th style="width:30%">Person</th><th>What they need to have</th></tr></thead>
+  <tr><td class="k">Field technician</td><td>An approved card. Nothing else.</td></tr>
+  <tr><td class="k">Operator</td><td>The mobile phone whose number is stored in the unit, kept charged and in coverage.</td></tr>
+  <tr><td class="k">Site manager</td><td>Access to whoever maintains the approved-card list, and a laptop if they wish to read the on-site activity record.</td></tr>
+</table>
+
+<!-- ============ 4 ============ -->
+<h1><span class="num">4</span>The Parts of the System</h1>
+
+<p class="lead">The unit is a small box mounted by the door. Inside it, seven parts each do
+one job. Understanding what each part is for makes the rest of this guide easy to follow.</p>
+
+<table>
+  <thead><tr><th style="width:26%">Part</th><th style="width:37%">In everyday terms</th><th>What it does here</th></tr></thead>
+  <tr>
+    <td class="k">The controller</td>
+    <td>The brain of the unit</td>
+    <td>Makes every decision: reads the card, judges it, opens the lock, sounds the alarm and instructs the phone unit.</td>
+  </tr>
+  <tr>
+    <td class="k">The card reader</td>
+    <td>Like a hotel door reader</td>
+    <td>Detects a card held near it and reads the unique number printed invisibly inside it.</td>
+  </tr>
+  <tr>
+    <td class="k">The lock motor</td>
+    <td>A small motor that turns a bolt</td>
+    <td>Swings the bolt open to unlock the door, and back again to lock it.</td>
+  </tr>
+  <tr>
+    <td class="k">The green light</td>
+    <td>A small green lamp</td>
+    <td>Lights steadily to confirm the card was approved and the door is open.</td>
+  </tr>
+  <tr>
+    <td class="k">The red light</td>
+    <td>A small red lamp</td>
+    <td>Flashes to warn that a card was refused and the door stayed locked.</td>
+  </tr>
+  <tr>
+    <td class="k">The buzzer</td>
+    <td>A small siren</td>
+    <td>Two short friendly beeps to confirm entry; a loud repeating alarm when a card is refused.</td>
+  </tr>
+  <tr>
+    <td class="k">The phone unit</td>
+    <td>A basic mobile phone, without a screen</td>
+    <td>Holds a SIM card. Places the voice call and sends the text message to the operator.</td>
+  </tr>
+</table>
+
+<h2>The cards themselves</h2>
+
+<p>Each card contains a unique number set at the factory — think of it as the card's
+serial number. It cannot be changed, and no two cards share one. The unit keeps a short
+list of the numbers it is willing to accept. When a card is tapped, the unit compares the
+number it just read against that list.</p>
+
+<div class="note">
+  <span class="label">A useful way to picture it</span>
+  <p>Imagine a doorman holding a short guest list. He does not care about your name, your
+  face or your uniform — only whether the number on your card appears on his list. If it
+  does, he opens the door. If it does not, the door stays shut. Either way, he telephones
+  his manager to report that you came.</p>
+</div>
+
+<h2>Power</h2>
+
+<p>The unit needs a steady electricity supply. The phone unit in particular draws a sharp
+burst of power each time it makes a call or sends a message, so it is given its own
+dedicated supply. This matters in practice: most faults in systems like this turn out to
+be power problems rather than anything else. Section 11 covers the symptoms to watch for.</p>
+
+<!-- ============ 5 ============ -->
+<h1><span class="num">5</span>How the Parts Work Together</h1>
+
+<p>The card reader senses; the controller decides; everything else carries out the
+decision. Information flows in one direction — from the door, to the brain, out to the
+lock, the lights, the siren and the operator's phone.</p>
+
+<figure>
+<svg viewBox="0 0 700 412" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#5A7183"/>
+    </marker>
+    <marker id="arT" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#0F7B6C"/>
+    </marker>
+  </defs>
+
+  <!-- person -->
+  <circle cx="60" cy="150" r="15" fill="#14324F"/>
+  <path d="M45 172 q15 -12 30 0 l0 34 q-15 8 -30 0 z" fill="#14324F"/>
+  <text x="60" y="228" font-size="13" fill="#14324F" text-anchor="middle" font-weight="600">Person</text>
+  <text x="60" y="245" font-size="13" fill="#14324F" text-anchor="middle" font-weight="600">with card</text>
+
+  <!-- reader -->
+  <rect x="140" y="150" width="112" height="66" rx="5" fill="#EEF4F3" stroke="#0F7B6C" stroke-width="2"/>
+  <text x="196" y="178" font-size="13.5" fill="#14324F" text-anchor="middle" font-weight="600">Card</text>
+  <text x="196" y="197" font-size="13.5" fill="#14324F" text-anchor="middle" font-weight="600">reader</text>
+
+  <!-- controller -->
+  <rect x="300" y="132" width="118" height="102" rx="5" fill="#14324F"/>
+  <text x="359" y="172" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">Controller</text>
+  <text x="359" y="193" font-size="11.5" fill="#BBD0E0" text-anchor="middle">(the brain —</text>
+  <text x="359" y="209" font-size="11.5" fill="#BBD0E0" text-anchor="middle">makes decisions)</text>
+
+  <!-- outputs -->
+  <rect x="486" y="24"  width="176" height="52" rx="5" fill="#F4F8FA" stroke="#7E93A3" stroke-width="1.6"/>
+  <text x="574" y="46" font-size="12.5" fill="#14324F" text-anchor="middle" font-weight="600">Lock motor</text>
+  <text x="574" y="64" font-size="11" fill="#5A7183" text-anchor="middle">opens / closes the door</text>
+
+  <rect x="486" y="94" width="176" height="52" rx="5" fill="#F4F8FA" stroke="#7E93A3" stroke-width="1.6"/>
+  <text x="574" y="116" font-size="12.5" fill="#14324F" text-anchor="middle" font-weight="600">Green &amp; red lights</text>
+  <text x="574" y="134" font-size="11" fill="#5A7183" text-anchor="middle">show the result at a glance</text>
+
+  <rect x="486" y="164" width="176" height="52" rx="5" fill="#F4F8FA" stroke="#7E93A3" stroke-width="1.6"/>
+  <text x="574" y="186" font-size="12.5" fill="#14324F" text-anchor="middle" font-weight="600">Buzzer</text>
+  <text x="574" y="204" font-size="11" fill="#5A7183" text-anchor="middle">confirms entry or raises alarm</text>
+
+  <rect x="486" y="234" width="176" height="52" rx="5" fill="#F4F8FA" stroke="#7E93A3" stroke-width="1.6"/>
+  <text x="574" y="256" font-size="12.5" fill="#14324F" text-anchor="middle" font-weight="600">Activity record</text>
+  <text x="574" y="274" font-size="11" fill="#5A7183" text-anchor="middle">written log of every event</text>
+
+  <rect x="486" y="304" width="176" height="52" rx="5" fill="#EEF4F3" stroke="#0F7B6C" stroke-width="1.8"/>
+  <text x="574" y="326" font-size="12.5" fill="#14324F" text-anchor="middle" font-weight="600">Phone unit</text>
+  <text x="574" y="344" font-size="11" fill="#5A7183" text-anchor="middle">calls and texts the operator</text>
+
+  <!-- arrows -->
+  <line x1="86"  y1="182" x2="134" y2="182" stroke="#5A7183" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="254" y1="182" x2="294" y2="182" stroke="#5A7183" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M418 168 C452 168, 452 50, 480 50"   stroke="#5A7183" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <path d="M418 174 C452 174, 452 120, 480 120" stroke="#5A7183" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <line x1="424" y1="185" x2="480" y2="188" stroke="#5A7183" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M418 196 C452 196, 452 260, 480 260" stroke="#5A7183" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <path d="M418 204 C452 204, 452 330, 480 330" stroke="#5A7183" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+
+  <!-- operator phone, fed by the phone unit directly above it -->
+  <rect x="560" y="378" width="28" height="20" rx="3" fill="#0F7B6C"/>
+  <text x="598" y="393" font-size="12" fill="#14324F" font-weight="600">Operator's phone</text>
+  <line x1="574" y1="358" x2="574" y2="374" stroke="#0F7B6C" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arT)"/>
+  <text x="548" y="372" font-size="10.5" fill="#0F7B6C" text-anchor="end">call + text</text>
+</svg>
+<figcaption>How information travels through the system, from the card to the operator's phone.</figcaption>
+</figure>
+
+<h2>Two things worth knowing</h2>
+
+<ul>
+  <li><strong>The door does not wait for the phone call.</strong> The lock opens the instant the
+  card is approved and closes again five seconds later, while the phone call is still in
+  progress. Staff are never left standing at the door waiting for a network.</li>
+  <li><strong>The door still works if the phone network fails.</strong> If the mobile network is
+  down or the SIM card has a problem, cards are still read and approved staff still get in.
+  The system simply cannot send its alert, and it records that fact. Security at the door
+  is never dependent on the network.</li>
+</ul>
+
+<!-- ============ 6 ============ -->
+<h1><span class="num">6</span>What Happens When a Card Is Tapped</h1>
+
+<p>There are exactly two possible outcomes. Both are described below, second by second.</p>
+
+<h2>Outcome A — the card is approved</h2>
+
+<figure>
+<svg viewBox="0 0 700 128" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="ar2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#0F7B6C"/>
+    </marker>
+  </defs>
+  <line x1="24" y1="72" x2="678" y2="72" stroke="#0F7B6C" stroke-width="2" marker-end="url(#ar2)"/>
+  <g font-size="11.5" fill="#14324F" text-anchor="middle">
+    <circle cx="56"  cy="72" r="7" fill="#0F7B6C"/>
+    <text x="56"  y="42">Card</text>
+    <text x="56"  y="58">tapped</text>
+    <text x="56"  y="98" font-size="10.5" fill="#5A7183">0 sec</text>
+
+    <circle cx="200" cy="72" r="7" fill="#0F7B6C"/>
+    <text x="200" y="42">Green light, 2 beeps,</text>
+    <text x="200" y="58">door opens</text>
+    <text x="200" y="98" font-size="10.5" fill="#5A7183">0 sec</text>
+
+    <circle cx="358" cy="72" r="7" fill="#0F7B6C"/>
+    <text x="358" y="42">Operator's phone</text>
+    <text x="358" y="58">starts ringing</text>
+    <text x="358" y="98" font-size="10.5" fill="#5A7183">rings for 15 sec</text>
+
+    <circle cx="492" cy="72" r="7" fill="#0F7B6C"/>
+    <text x="492" y="42">Door locks</text>
+    <text x="492" y="58">itself again</text>
+    <text x="492" y="98" font-size="10.5" fill="#5A7183">at 5 sec</text>
+
+    <circle cx="624" cy="72" r="7" fill="#0F7B6C"/>
+    <text x="624" y="42">Text message</text>
+    <text x="624" y="58">sent</text>
+    <text x="624" y="98" font-size="10.5" fill="#5A7183">after the call</text>
+  </g>
+</svg>
+<figcaption>An approved entry, from tap to text message.</figcaption>
+</figure>
+
+<ol class="steps">
+  <li><span class="t">The card is read</span>
+  The person holds their card against the reader. The unit reads the card's number.</li>
+
+  <li><span class="t">The number is checked against the approved list</span>
+  It matches, so access is granted.</li>
+
+  <li><span class="t">The door opens and confirms itself</span>
+  The green light comes on steadily, the buzzer gives two short friendly beeps, and the
+  lock swings open. The person can now enter.</li>
+
+  <li><span class="t">The operator's phone rings</span>
+  The unit places a voice call to the operator and holds it for about fifteen seconds,
+  then hangs up by itself. Nobody needs to answer — the ringing alone is the alert.</li>
+
+  <li><span class="t">The door locks itself</span>
+  Five seconds after opening, the lock closes again automatically. This happens while the
+  call is still running. There is no button to press and no way to forget to lock up.</li>
+
+  <li><span class="t">The text message is sent</span>
+  Once the call has ended, the unit sends a text message giving the site name, the card
+  used, the name of the cardholder and the time.</li>
+
+  <li><span class="t">The system returns to waiting</span>
+  The lights go out and the unit is ready for the next card.</li>
+</ol>
+
+<h2>Outcome B — the card is not approved</h2>
+
+<ol class="steps">
+  <li><span class="t">The card is read</span>
+  Exactly as before — the unit reads the number on the card.</li>
+
+  <li><span class="t">The number is not on the approved list</span>
+  Access is refused.</li>
+
+  <li><span class="t">The door stays locked</span>
+  The lock does not move at all. This is the most important difference: nothing opens.</li>
+
+  <li><span class="t">The alarm starts</span>
+  The red light flashes and the buzzer sounds a loud, repeating alarm. This continues for
+  the whole alert, not just for a moment.</li>
+
+  <li><span class="t">The operator's phone rings</span>
+  A fifteen-second voice call, exactly as with an approved entry — so the operator is
+  alerted just as quickly.</li>
+
+  <li><span class="t">A warning text message is sent</span>
+  The message states that an unknown card was presented, gives the card's number and the
+  time, confirms the door remained locked, and asks for the site to be investigated.</li>
+
+  <li><span class="t">The alarm stops and the system resets</span>
+  Once the alert has been sent, the siren and red light switch off and the unit returns to
+  waiting.</li>
+</ol>
+
+<div class="warn">
+  <span class="label">Important for the operator</span>
+  <p>Because both outcomes produce a call, a ringing phone by itself does not tell you
+  whether someone was let in. <strong>Always read the text message that follows.</strong> It is
+  the text that says whether the door opened or stayed locked.</p>
+</div>
+
+<!-- ============ 7 ============ -->
+<h1><span class="num">7</span>The Alerts You Receive</h1>
+
+<p>Every event produces one phone call followed by one text message. The call is simply an
+attention-getter and carries no recorded voice; the text carries the detail.</p>
+
+<h2>Message for an approved entry</h2>
+
+<div class="sms"><span class="hdr">Text message received by the operator</span>BTS ACCESS GRANTED
+Site: Harare BTS-01
+UID: 81 6C CF 16 (Mathew)
+Time: 12 Aug 2026 10:32
+Door unlocked, auto-relock 5s.
+Action: Verify personnel.</div>
+
+<p>Reading it line by line:</p>
+<ul>
+  <li><strong>BTS ACCESS GRANTED</strong> — somebody was let in.</li>
+  <li><strong>Site</strong> — which base station this came from. Useful when one operator covers
+  several sites.</li>
+  <li><strong>UID</strong> — the card's unique number, with the cardholder's name in brackets.</li>
+  <li><strong>Time</strong> — when it happened.</li>
+  <li><strong>Door unlocked, auto-relock 5s</strong> — confirms the door opened and shut itself
+  again after five seconds.</li>
+  <li><strong>Action</strong> — what the operator should do: confirm this visit was expected.</li>
+</ul>
+
+<h2>Message for a refused card</h2>
+
+<div class="sms"><span class="hdr">Text message received by the operator</span>ALERT! BTS ACCESS DENIED
+Site: Harare BTS-01
+Unknown UID: 13 7D 35 07
+Time: 12 Aug 2026 10:35
+Door remains LOCKED.
+Possible intrusion - investigate now.</div>
+
+<p>The two lines that matter most are <strong>ALERT!</strong> at the top, and <strong>Door remains
+LOCKED</strong> — confirming that although somebody tried, nobody got in.</p>
+
+<div class="tip">
+  <span class="label">About the time shown</span>
+  <p>The unit has no clock of its own. It asks the mobile network for the time, which is why
+  the messages normally show a correct date and time. If the network cannot supply it, the
+  message shows how long the unit has been switched on instead — for example
+  <em>T+4210s</em>, meaning 4,210 seconds since power-on. This is a sign the network time is
+  unavailable, not a fault in the door system.</p>
+</div>
+
+<h2>What the operator should do</h2>
+
+<table>
+  <thead><tr><th style="width:34%">Message received</th><th>Recommended response</th></tr></thead>
+  <tr><td class="k">ACCESS GRANTED, visit was expected</td><td>No action. Keep the message as the record of the visit.</td></tr>
+  <tr><td class="k">ACCESS GRANTED, visit was <em>not</em> expected</td><td>Contact the named cardholder to confirm. If they did not attend, treat the card as lost or stolen and have it removed from the approved list.</td></tr>
+  <tr><td class="k">ACCESS DENIED, once</td><td>Often an old or faulty card, or a staff member who has not been added yet. Verify who was on site.</td></tr>
+  <tr><td class="k">ACCESS DENIED, repeatedly</td><td>Treat as a probable intrusion attempt. Follow your site security procedure.</td></tr>
+  <tr><td class="k">No messages at all for a long period</td><td>The unit may have lost power or network. Arrange a site check — see Section 11.</td></tr>
+</table>
+
+<!-- ============ 8 ============ -->
+<h1><span class="num">8</span>The Activity Log</h1>
+
+<p>As well as calling and texting, the unit writes a running commentary of everything it
+does. This is the site's access record. It can be read by connecting a laptop to the unit
+during a site visit.</p>
+
+<p>Here is what a single approved entry looks like in that record:</p>
+
+<div class="screen">[  84.120 s] [RFID]  Card detected - UID: 81 6C CF 16
+[  84.140 s] [AUTH]  ACCESS GRANTED - Mathew
+[  84.150 s] [DOOR]  Servo -> UNLOCKED (90 deg)
+[  84.900 s] [CALL]  Placing voice call to +263771393916
+[  85.100 s] [CALL]  Dialing - holding the call for 15 s
+[  89.150 s] [DOOR]  Auto-relock: servo -> LOCKED (0 deg)
+[ 100.200 s] [CALL]  15 s elapsed - hanging up
+[ 100.900 s] [SMS ]  Sending SMS to +263771393916 ...
+[ 103.400 s] [SMS ]  SENT successfully
+[ 103.500 s] [SYS ]  Idle - waiting for card...</div>
+
+<p>You do not need to understand every line. The words in capitals down the left tell you
+what each line is about, and the plain English to the right tells you what happened:</p>
+
+<table>
+  <thead><tr>
+    <th style="width:12%">Label</th><th style="width:38%">Meaning</th>
+    <th style="width:12%">Label</th><th style="width:38%">Meaning</th>
+  </tr></thead>
+  <tr><td class="k">RFID</td><td>Reading a card.</td>
+      <td class="k">CALL</td><td>Progress of the phone call.</td></tr>
+  <tr><td class="k">AUTH</td><td>The decision — granted or denied.</td>
+      <td class="k">SMS</td><td>Progress of the text message.</td></tr>
+  <tr><td class="k">DOOR</td><td>The lock opening or closing.</td>
+      <td class="k">GSM</td><td>The phone unit and the network.</td></tr>
+  <tr><td class="k">ALARM</td><td>The siren starting.</td>
+      <td class="k">SYS</td><td>General system status.</td></tr>
+</table>
+
+<div class="note">
+  <span class="label">The numbers in brackets</span>
+  <p>The figure at the start of each line, such as <em>[ 84.120 s]</em>, is how many seconds
+  the unit had been switched on when that line was written. It is not the time of day.
+  Reading down the example above, you can see the door relocked at 89 seconds — five
+  seconds after it opened at 84 seconds.</p>
+</div>
+
+<div class="warn">
+  <span class="label">A current limitation</span>
+  <p>This record is <strong>not saved permanently</strong>. It exists only while the unit is
+  switched on, and is lost when power is removed. It is therefore useful for checking
+  recent activity and for fault-finding, but the text messages on the operator's phone are
+  the lasting record. Permanent on-site storage is a possible future addition.</p>
+</div>
+
+<!-- ============ 9 ============ -->
+<h1><span class="num">9</span>Summary of Features and Their Purpose</h1>
+
+<p>Each feature exists for a specific reason. This table is a one-page summary of the
+whole system.</p>
+
+<table>
+  <thead><tr><th style="width:27%">Feature</th><th style="width:36%">What it does</th><th>Why it matters</th></tr></thead>
+  <tr>
+    <td class="k">Card checking</td>
+    <td>Compares the tapped card against a list of approved cards.</td>
+    <td>Only authorised staff get in. Replaces keys that can be copied.</td>
+  </tr>
+  <tr>
+    <td class="k">Automatic lock</td>
+    <td>Opens for five seconds, then closes by itself.</td>
+    <td>The door can never be left unlocked by mistake.</td>
+  </tr>
+  <tr>
+    <td class="k">Green light and beeps</td>
+    <td>Confirms an approved entry.</td>
+    <td>The user knows immediately that the door is open and they may enter.</td>
+  </tr>
+  <tr>
+    <td class="k">Red light</td>
+    <td>Flashes when a card is refused.</td>
+    <td>Makes a refusal unmistakable, and visible from a distance.</td>
+  </tr>
+  <tr>
+    <td class="k">Alarm siren</td>
+    <td>Sounds continuously while a refusal is being reported.</td>
+    <td>Deters an intruder and draws the attention of anyone nearby.</td>
+  </tr>
+  <tr>
+    <td class="k">Automatic phone call</td>
+    <td>Rings the operator for fifteen seconds on every event.</td>
+    <td>Gets attention immediately, even if nobody is watching a screen.</td>
+  </tr>
+  <tr>
+    <td class="k">Text message alert</td>
+    <td>Sends the written detail after the call ends.</td>
+    <td>Provides a permanent record of who, where and when.</td>
+  </tr>
+  <tr>
+    <td class="k">Activity record</td>
+    <td>Writes a line for every action taken.</td>
+    <td>Allows recent activity to be reviewed and faults to be diagnosed.</td>
+  </tr>
+  <tr>
+    <td class="k">Works without network</td>
+    <td>Door control continues if the mobile network fails.</td>
+    <td>Staff are never locked out by a network problem.</td>
+  </tr>
+</table>
+
+<!-- ============ 10 ============ -->
+<h1><span class="num">10</span>How to Run the System — Step by Step</h1>
+
+<div class="note">
+  <span class="label">Read this first</span>
+  <p>This system is not a computer program. There is <strong>no website, no app, no username
+  and no password</strong>. Nothing needs to be installed and nothing needs to be started each
+  morning. Once it is switched on, it runs continuously on its own. The steps below explain
+  what to do in place of the usual "log in and open the dashboard".</p>
+</div>
+
+<h2>10.1 &nbsp; How to access the system</h2>
+
+<p>You "access" this system by walking up to the door it protects. There is nothing to open
+or launch.</p>
+
+<ol class="steps">
+  <li><span class="t">Switch on the power</span>
+  Connect the unit's power supply. There is no on-screen start-up.</li>
+
+  <li><span class="t">Watch for the start-up signal</span>
+  The green light blinks once and the buzzer gives a single short chirp. This is the unit
+  telling you it has started correctly.</li>
+
+  <li><span class="t">Allow up to a minute for the phone connection</span>
+  The unit needs a short while to find the mobile network. During this time the door still
+  works normally, but alerts may not send yet.</li>
+
+  <li><span class="t">The system is now running</span>
+  No further action is needed. It stays ready indefinitely, waiting for a card.</li>
+</ol>
+
+<h2>10.2 &nbsp; How to "log in"</h2>
+
+<p>Tapping your card is the equivalent of logging in. Your card is your username and your
+password combined.</p>
+
+<ol class="steps">
+  <li><span class="t">Hold your card flat against the reader</span>
+  Within two or three centimetres. There is no need to swipe, wave it about or press
+  anything.</li>
+
+  <li><span class="t">Wait for the response — about one second</span>
+  Either the green light and two beeps, or the red light and the alarm.</li>
+
+  <li><span class="t">If approved, open the door and go in</span>
+  You have five seconds before the lock closes again.</li>
+
+  <li><span class="t">If refused, do not keep tapping</span>
+  Each attempt calls and texts the operator again. One refusal is a query; five in a row
+  looks like a break-in. Contact your site manager instead.</li>
+</ol>
+
+<div class="tip">
+  <span class="label">If the door closes before you get in</span>
+  <p>Simply tap your card again. There is no limit on how many times an approved card may
+  be used, and no penalty for a second tap.</p>
+</div>
+
+<h2>10.3 &nbsp; What the "dashboard" means</h2>
+
+<p>The dashboard for this system is the small set of lights and sounds on the unit. Learning
+these four states is all that is required to read the system at a glance.</p>
+
+<table>
+  <thead><tr><th style="width:32%">What you see and hear</th><th style="width:24%">What it means</th><th>What to do</th></tr></thead>
+  <tr>
+    <td class="k">No lights, silence</td>
+    <td>Ready and waiting.</td>
+    <td>Nothing. This is the normal resting state.</td>
+  </tr>
+  <tr>
+    <td class="k">One green blink, one chirp</td>
+    <td>The unit has just started up.</td>
+    <td>Nothing. Expected after power-on.</td>
+  </tr>
+  <tr>
+    <td class="k">Steady green, two beeps</td>
+    <td>Card approved, door open.</td>
+    <td>Enter within five seconds.</td>
+  </tr>
+  <tr>
+    <td class="k">Flashing red, loud alarm</td>
+    <td>Card refused, door locked.</td>
+    <td>Do not force the door. Contact your site manager.</td>
+  </tr>
+</table>
+
+<h2>10.4 &nbsp; How to navigate the main sections</h2>
+
+<p>There are no menus or sections to move between. The system has only three points of
+contact, and you use whichever one applies:</p>
+
+<div class="grid">
+  <div class="card">
+    <h4>At the door</h4>
+    <p>The card reader and the lights. This is where day-to-day use happens — tap and enter.</p>
+  </div>
+  <div class="card">
+    <h4>On the operator's phone</h4>
+    <p>The calls and text messages. This is where monitoring happens, from anywhere with
+    mobile signal.</p>
+  </div>
+  <div class="card">
+    <h4>On a laptop at the site</h4>
+    <p>The activity record. Used occasionally for review and fault-finding, not for
+    everyday operation.</p>
+  </div>
+  <div class="card">
+    <h4>Nothing else</h4>
+    <p>There is no remote control, no web page and no settings screen. Changes to the
+    system are made by the maintainer.</p>
+  </div>
+</div>
+
+<h2>10.5 &nbsp; The most common tasks</h2>
+
+<h3>Task 1 — Let an approved member of staff in</h3>
+<p>They tap their own card. That is the entire procedure. Do not prop the door open or
+share cards; a shared card records the wrong person's name in the alert.</p>
+
+<h3>Task 2 — Check whether anyone has visited the site</h3>
+<p>Look through the text messages on the operator's phone. Each one is a visit or an
+attempt, with the site name, card and time already included.</p>
+
+<h3>Task 3 — Test that the system is working</h3>
+<p>A test takes under a minute and is worth doing monthly:</p>
+<ol class="steps">
+  <li><span class="t">Tap an approved card</span>
+  Confirm the green light, two beeps, and that the door opens and closes itself.</li>
+  <li><span class="t">Check the operator's phone</span>
+  Confirm the call arrives and the text message follows shortly after.</li>
+  <li><span class="t">Tap an unapproved card</span>
+  Confirm the red light and alarm, and that the door does <em>not</em> open.</li>
+  <li><span class="t">Check the warning message arrives</span>
+  Confirm the text says the door remained locked.</li>
+</ol>
+
+<h3>Task 4 — Add or remove a cardholder</h3>
+<p>The list of approved cards is held inside the unit and is not editable by the everyday
+user. To add a new member of staff or cancel a lost card, contact whoever maintains the
+system. They will need the physical card in order to read its number. Once updated, the
+change takes effect immediately.</p>
+
+<div class="warn">
+  <span class="label">If a card is lost or stolen</span>
+  <p>Report it the same day. Until the card is removed from the approved list it will
+  continue to open the door for whoever holds it. This is the single most important
+  security action in day-to-day use of the system.</p>
+</div>
+
+<h3>Task 5 — Change the phone number that receives alerts</h3>
+<p>The operator's number is stored inside the unit. Changing it — for example when
+responsibility moves to a different duty phone — is done by the maintainer. Remember to
+test afterwards using Task 3.</p>
+
+<h2>10.6 &nbsp; How to "log out" safely</h2>
+
+<p>There is nothing to log out of, and no session to end. The system locks up after you
+automatically. To leave the site safely:</p>
+
+<ol class="steps">
+  <li><span class="t">Let the door lock itself</span>
+  It closes five seconds after opening. Do not hold it or wedge it open.</li>
+  <li><span class="t">Check the door physically</span>
+  Push or pull it to confirm it is properly shut and latched before you walk away.</li>
+  <li><span class="t">Confirm the lights are out</span>
+  No green and no red means the unit has returned to its ready state.</li>
+  <li><span class="t">Leave the power on</span>
+  Never switch the unit off when leaving. It must stay powered to guard the site.</li>
+</ol>
+
+<div class="warn">
+  <span class="label">Do not switch the unit off</span>
+  <p>Switching off the power leaves the door completely unmonitored and erases the on-site
+  activity record. Power should only ever be removed by a maintainer doing planned work.</p>
+</div>
+
+<!-- ============ 11 ============ -->
+<h1><span class="num">11</span>Troubleshooting</h1>
+
+<p>Most problems fall into a small number of patterns. Work down this table before calling
+for support — the first two rows cover the majority of real cases.</p>
+
+<table>
+  <thead><tr><th style="width:29%">Symptom</th><th style="width:33%">Most likely cause</th><th>What to do</th></tr></thead>
+  <tr>
+    <td class="k">Nothing happens at all — no lights, no response to any card</td>
+    <td>The unit has no power.</td>
+    <td>Check the power supply is connected and switched on, and that the cable is sound. This is by far the most common cause.</td>
+  </tr>
+  <tr>
+    <td class="k">The unit restarts by itself, especially while sending a message</td>
+    <td>The power supply is too weak for the phone unit's demand.</td>
+    <td>Report to the maintainer. The phone unit needs its own strong supply; this is a wiring issue, not a fault in how the system was set up.</td>
+  </tr>
+  <tr>
+    <td class="k">Door works, lights work, but no calls or messages arrive</td>
+    <td>A mobile network problem: no signal, an expired SIM card, or no credit.</td>
+    <td>Check the SIM has credit and is active. Check whether an ordinary mobile phone gets signal at the site. The door will keep working meanwhile.</td>
+  </tr>
+  <tr>
+    <td class="k">An approved card is suddenly refused</td>
+    <td>A damaged card, or the card is being held too far away.</td>
+    <td>Hold it flat against the reader and try again. If it still fails, try a different approved card — if that works, the first card needs replacing.</td>
+  </tr>
+  <tr>
+    <td class="k">No card is recognised at all</td>
+    <td>A fault in the card reader or its connection.</td>
+    <td>Report to the maintainer. The start-up record will show whether the reader was detected.</td>
+  </tr>
+  <tr>
+    <td class="k">The door opens but does not close again</td>
+    <td>The lock is obstructed, or the door is being physically held.</td>
+    <td>Clear any obstruction and ensure the door can swing freely. Check nothing is jamming the bolt.</td>
+  </tr>
+  <tr>
+    <td class="k">The alarm will not stop</td>
+    <td>The alert is still being sent, or the mobile network is not responding.</td>
+    <td>Wait up to about a minute; it stops on its own once the alert finishes. If it continues well beyond that, report it.</td>
+  </tr>
+  <tr>
+    <td class="k">Messages show a time like "T+4210s" instead of a date</td>
+    <td>The mobile network has not supplied the time.</td>
+    <td>Not a fault. The figure is seconds since the unit was switched on. It usually corrects itself once the network provides the time.</td>
+  </tr>
+  <tr>
+    <td class="k">The buzzer only clicks faintly instead of sounding</td>
+    <td>The wrong type of buzzer is fitted for the current setting.</td>
+    <td>Report to the maintainer — this is a one-line setting change in the unit.</td>
+  </tr>
+</table>
+
+<div class="note">
+  <span class="label">Information to have ready when reporting a fault</span>
+  <p>What you saw the lights doing, what you heard, whether the door moved, whether any
+  call or message arrived, and roughly when it happened. These four details are usually
+  enough to identify the cause without a site visit.</p>
+</div>
+
+<!-- ============ 12 ============ -->
+<h1><span class="num">12</span>What This System Does Not Do</h1>
+
+<p>Being clear about the boundaries prevents false expectations. This is a working
+prototype with a deliberately focused scope.</p>
+
+<table>
+  <thead><tr><th style="width:38%">It does not…</th><th>What this means in practice</th></tr></thead>
+  <tr>
+    <td class="k">Recognise faces or fingerprints</td>
+    <td>Identification is by card only. Whoever holds an approved card will be let in, so cards must be treated like keys.</td>
+  </tr>
+  <tr>
+    <td class="k">Ask for a PIN</td>
+    <td>There is no keypad. A card alone is enough to enter.</td>
+  </tr>
+  <tr>
+    <td class="k">Store records permanently on site</td>
+    <td>The on-site activity record is lost when power is removed. The text messages on the operator's phone are the lasting record.</td>
+  </tr>
+  <tr>
+    <td class="k">Store anything online</td>
+    <td>There is no cloud service, website or app. Everything happens on the unit and over ordinary phone calls and texts.</td>
+  </tr>
+  <tr>
+    <td class="k">Allow remote unlocking</td>
+    <td>The door cannot be opened from the control room. Physical presence with a card is always required.</td>
+  </tr>
+  <tr>
+    <td class="k">Detect a forced door</td>
+    <td>The alarm responds to unapproved <em>cards</em>. It will not trigger if somebody bypasses the door entirely.</td>
+  </tr>
+  <tr>
+    <td class="k">Work without power</td>
+    <td>There is no battery backup. If site power fails, the system stops until power returns.</td>
+  </tr>
+</table>
+
+<h2>Possible future additions</h2>
+<p>The system was designed so that these could be added later without redesigning it:</p>
+<ul>
+  <li>A keypad, so that entry needs a card <em>and</em> a PIN.</li>
+  <li>A small display on the unit showing status in words.</li>
+  <li>Permanent storage of the activity record on site.</li>
+  <li>A backup battery so the system survives a power cut.</li>
+  <li>A web page showing door status and visit history over the site's own connection.</li>
+</ul>
+
+<!-- ============ 13 ============ -->
+<h1><span class="num">13</span>Glossary of Terms</h1>
+
+<table>
+  <thead><tr><th style="width:26%">Term</th><th>Plain-language meaning</th></tr></thead>
+  <tr><td class="k">Base station</td><td>The fenced compound with a mast that carries mobile phone signals. Also called a cell site. This is the building the system protects.</td></tr>
+  <tr><td class="k">BTS</td><td>Short for Base Transceiver Station — another name for the base station. It appears at the start of the alert messages.</td></tr>
+  <tr><td class="k">RFID card</td><td>The plastic card staff carry. It has no battery; it draws the tiny amount of power it needs from the reader when held close.</td></tr>
+  <tr><td class="k">UID</td><td>The unique number stored in each card, shown in the alert messages as something like <em>81 6C CF 16</em>. Think of it as the card's serial number.</td></tr>
+  <tr><td class="k">Reader</td><td>The pad beside the door that the card is held against.</td></tr>
+  <tr><td class="k">Controller</td><td>The small electronic board that makes all the decisions — the brain of the unit.</td></tr>
+  <tr><td class="k">Phone unit</td><td>The part that holds a SIM card and makes the calls and texts. Effectively a basic mobile phone with no screen or keypad.</td></tr>
+  <tr><td class="k">SIM card</td><td>The same small chip used in any mobile phone. It needs an active account and credit for the alerts to be sent.</td></tr>
+  <tr><td class="k">Approved list</td><td>The list of card numbers the unit will open the door for. Held inside the unit.</td></tr>
+  <tr><td class="k">Auto-relock</td><td>The door closing by itself five seconds after it opened, with nobody having to do anything.</td></tr>
+  <tr><td class="k">Activity record</td><td>The running written commentary of everything the unit does, readable on a laptop at the site.</td></tr>
+</table>
+
+<!-- ============ 14 ============ -->
+<h1><span class="num">14</span>Quick Reference Card</h1>
+
+<p class="lead">This page can be printed on its own and kept with the operator's phone or
+posted at the site.</p>
+
+<h2>The four signals</h2>
+<table>
+  <thead><tr><th style="width:40%">Signal</th><th>Meaning</th></tr></thead>
+  <tr><td class="k">One green blink + one chirp</td><td>System has just started up.</td></tr>
+  <tr><td class="k">No lights, silence</td><td>Ready and waiting for a card.</td></tr>
+  <tr><td class="k">Steady green + two beeps</td><td>Approved. Door open for five seconds.</td></tr>
+  <tr><td class="k">Flashing red + loud alarm</td><td>Refused. Door stayed locked.</td></tr>
+</table>
+
+<h2>Key timings</h2>
+<table>
+  <thead><tr><th style="width:40%">Event</th><th>Duration</th></tr></thead>
+  <tr><td class="k">Door stays unlocked</td><td>5 seconds</td></tr>
+  <tr><td class="k">Phone call to operator</td><td>About 15 seconds, then hangs up by itself</td></tr>
+  <tr><td class="k">Text message arrives</td><td>Shortly after the call ends</td></tr>
+  <tr><td class="k">Whole sequence, start to finish</td><td>Roughly 20–25 seconds</td></tr>
+</table>
+
+<h2>Golden rules</h2>
+<ul>
+  <li>Never prop the door open or defeat the automatic lock.</li>
+  <li>Never share a card — the alert names the cardholder, not the person present.</li>
+  <li>Report a lost card the same day.</li>
+  <li>Never switch the unit off when leaving the site.</li>
+  <li>Always read the text message; the ringing call alone does not say whether anyone got in.</li>
+  <li>If a card is refused, do not tap repeatedly — contact the site manager.</li>
+</ul>
+
+<h2>Escalate immediately if…</h2>
+<ul>
+  <li>You receive repeated ACCESS DENIED alerts from the same site.</li>
+  <li>You receive an ACCESS GRANTED alert for a visit nobody arranged.</li>
+  <li>Alerts stop arriving entirely for an unexplained period.</li>
+</ul>
+
+<div class="note" style="margin-top:8mm">
+  <span class="label">End of guide</span>
+  <p>Smart Access Control System for Telecom Base Stations — System Guide, version 1.0.
+  Site: Harare BTS-01. For questions about anything in this document, contact your site
+  manager.</p>
+</div>
+
+</body>
+</html>
